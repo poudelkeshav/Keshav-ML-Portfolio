@@ -1,0 +1,196 @@
+{
+  "hero": {
+    "name": "Keshav Poudel",
+    "role": "Data Scientist",
+    "tagline": "Exploring data to uncover insights and build intelligent systems.",
+    "location": "London, UK",
+    "email": "keshabpoudel322@gmail.com",
+    "phone": "+44 0792010608",
+    "profileImage": "1776105977058.png",
+    "coverImage": "1776105977120.png"
+  },
+  "about": {
+    "summary": "MSc Data Science student at the University of East London with strong skills in Python, R, SQL, machine learning, predictive modelling, and spatial analysis. Passionate about building practical, data-driven solutions.",
+    "shortIntro": "Aspiring Data Scientist with interests in AI, analytics, and real-world problem solving."
+  },
+  "education": [
+    {
+      "school": "Shree Bhaluwa Public Academy",
+      "period": "2002 - 2015",
+      "level": "Lower Secondary",
+      "subject": "General Education",
+      "details": "Built academic foundation and early interest in learning."
+    },
+    {
+      "school": "Bal Niketan English Boarding School",
+      "period": "2015 - 2017",
+      "level": "Secondary",
+      "subject": "School Level Education",
+      "details": "Completed secondary education and strengthened analytical ability."
+    },
+    {
+      "school": "Vishwa Adarsha College",
+      "period": "2017 - 2019",
+      "level": "+2 Science",
+      "subject": "Science",
+      "details": "Studied science and mathematics with a strong focus on logical thinking."
+    },
+    {
+      "school": "IOST, Tribhuvan University",
+      "period": "2019 - 2024",
+      "level": "BSc CSIT",
+      "subject": "Computer Science and Information Technology",
+      "details": "Developed foundations in programming, software, databases, and systems."
+    },
+    {
+      "school": "University of East London",
+      "period": "2025 - 2027",
+      "level": "MSc Data Science",
+      "subject": "Data Science",
+      "details": "Advanced study in machine learning, analytics, spatial data, and AI."
+    }
+  ],
+  "experience": [
+    {
+      "company": "Part-Time Associate",
+      "role": "Customer Service and Operations Support",
+      "period": "2026 - Present",
+      "details": "Built communication, teamwork, and practical workplace problem-solving skills."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Customer Value Classification",
+      "period": "DS7003",
+      "stack": "R, caret, Random Forest, Logistic Regression",
+      "summary": "Built and compared machine learning models to classify customer value and identify key behaviour patterns.",
+      "github": "https://github.com/poudelkeshav",
+      "testimonialName": "Coursework Highlight",
+      "testimonialText": "A strong ML-focused project showing model comparison and analytical thinking.",
+      "rating": 5
+    },
+    {
+      "title": "COVID-19 Spatial Analysis",
+      "period": "DS7006",
+      "stack": "R, Regression, PCA, Correlation",
+      "summary": "Analysed spatial mortality patterns across English local authorities and identified links with education and deprivation.",
+      "github": "https://github.com/poudelkeshav",
+      "testimonialName": "Quantitative Analysis Portfolio",
+      "testimonialText": "Demonstrates solid statistical analysis and interpretation.",
+      "rating": 4
+    },
+    {
+      "title": "Spatial Crime Analysis",
+      "period": "DS7002",
+      "stack": "Spatial Analysis, KDE, Moran’s I, Clustering",
+      "summary": "Explored crime hotspots and spatial patterns in London using spatial analytical methods.",
+      "github": "https://github.com/poudelkeshav",
+      "testimonialName": "Spatial Data Review",
+      "testimonialText": "Combines critical review with practical spatial thinking.",
+      "rating": 4
+    }
+  ],
+  "services": [
+    {
+      "title": "Business Analytics",
+      "description": "Data-driven business insights, reporting, and decision support."
+    },
+    {
+      "title": "Web Development",
+      "description": "Responsive and modern frontend or full-stack web solutions."
+    },
+    {
+      "title": "Database Development",
+      "description": "Structured database design, querying, and backend data handling."
+    },
+    {
+      "title": "Application Development",
+      "description": "Practical software and app-oriented solution building."
+    },
+    {
+      "title": "Software Testing",
+      "description": "Testing workflows, validation, debugging, and quality checks."
+    },
+    {
+      "title": "Web Design",
+      "description": "Clean, modern, and user-focused web interface design."
+    }
+  ],
+  "interests": {
+    "books": [
+      "The Alchemist",
+      "Bhagwat Geeta",
+      "Metamorphosis",
+      "The Trial",
+      "The Brothers Karamazov",
+      "Palpasa Cafe",
+      "Monsoon by Subin Bhattarai"
+    ],
+    "writers": [
+      "Franz Kafka",
+      "Dostoevsky",
+      "Albert Camus",
+      "Narayan Wagle",
+      "G.S. Poudel",
+      "Buddhi Sagar",
+      "Subin Bhattarai",
+      "Krishna Dharabasi",
+      "Bibek Ojha"
+    ],
+    "music": [
+      "Pratik Kuhad",
+      "Bartika Eam Rai",
+      "Pink Floyd",
+      "The Beatles",
+      "Guns N' Roses",
+      "Led Zeppelin",
+      "Nirvana",
+      "Bharat Chauhan",
+      "Kaavish",
+      "Anuv Jain",
+      "Narayan Gopal",
+      "Cigarettes After Sex",
+      "Albatross",
+      "Bhakta Raj Acharya",
+      "Mehdi Hassan",
+      "Ghulam Ali",
+      "Jagjit Singh"
+    ],
+    "movies": [
+      "Taxi Driver",
+      "American Psycho",
+      "Atonement",
+      "500 Days of Summer",
+      "La La Land",
+      "Blue Valentine",
+      "Forrest Gump",
+      "The Notebook",
+      "Into the Wild"
+    ],
+    "currently": {
+      "reading": [
+        "The Alchemist",
+        "Metamorphosis"
+      ],
+      "watching": [
+        "La La Land"
+      ],
+      "listening": [
+        "Cigarettes After Sex - K",
+        "Comfortably Numb - Pink Floyd",
+        "Piya Dekhona - Kaavish"
+      ]
+    }
+  },
+  "contact": {
+    "email": "keshabpoudel322@gmail.com",
+    "phone": "+44 0792010608",
+    "location": "London, UK",
+    "github": "https://github.com/poudelkeshav",
+    "linkedin": "https://www.linkedin.com/in/your-linkedin-username"
+  },
+  "settings": {
+    "showFeaturedProjectsOnly": false,
+    "theme": "dark-cyan"
+  }
+}

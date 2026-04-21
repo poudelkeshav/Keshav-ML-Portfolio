@@ -1,0 +1,66 @@
+{
+  "books": [
+    "The Alchemist",
+    "Bhagwat Geeta",
+    "Metamorphosis",
+    "The Trial",
+    "The Brothers Karamazov",
+    "Palpasa Cafe",
+    "Monsoon by Subin Bhattarai"
+  ],
+  "writers": [
+    "Franz Kafka",
+    "Dostoevsky",
+    "Albert Camus",
+    "Narayan Wagle",
+    "G.S. Poudel",
+    "Buddhi Sagar",
+    "Subin Bhattarai",
+    "Krishna Dharabasi",
+    "Bibek Ojha"
+  ],
+  "music": [
+    "Pratik Kuhad",
+    "Bartika Eam Rai",
+    "Pink Floyd",
+    "The Beatles",
+    "Guns N' Roses",
+    "Led Zeppelin",
+    "Nirvana",
+    "Bharat Chauhan",
+    "Kaavish",
+    "Anuv Jain",
+    "Narayan Gopal",
+    "Cigarettes After Sex",
+    "Albatross",
+    "Bhakta Raj Acharya",
+    "Mehdi Hassan",
+    "Ghulam Ali",
+    "Jagjit Singh"
+  ],
+  "movies": [
+    "Taxi Driver",
+    "American Psycho",
+    "Atonement",
+    "500 Days of Summer",
+    "La La Land",
+    "Blue Valentine",
+    "Forrest Gump",
+    "The Notebook",
+    "Into the Wild"
+  ],
+  "currently": {
+    "reading": [
+      "The Alchemist",
+      "Metamorphosis"
+    ],
+    "watching": [
+      "bibek thapa"
+    ],
+    "listening": [
+      "Cigarettes After Sex - K",
+      "Comfortably Numb - Pink Floyd",
+      "Piya Dekhona - Kaavish"
+    ]
+  }
+}
