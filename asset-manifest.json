@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Keshav-ML-Portfolio/static/css/main.bbbf4a23.css",
+    "main.js": "/Keshav-ML-Portfolio/static/js/main.4b98e034.js",
+    "static/js/453.af205ec6.chunk.js": "/Keshav-ML-Portfolio/static/js/453.af205ec6.chunk.js",
+    "index.html": "/Keshav-ML-Portfolio/index.html",
+    "main.bbbf4a23.css.map": "/Keshav-ML-Portfolio/static/css/main.bbbf4a23.css.map",
+    "main.4b98e034.js.map": "/Keshav-ML-Portfolio/static/js/main.4b98e034.js.map",
+    "453.af205ec6.chunk.js.map": "/Keshav-ML-Portfolio/static/js/453.af205ec6.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bbbf4a23.css",
+    "static/js/main.4b98e034.js"
+  ]
+}
