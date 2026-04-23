@@ -7,7 +7,9 @@ const mammoth = require("mammoth");
 
 const app = express();
 const PORT = 5000;
+
 const uploadsDir = path.join(__dirname, "uploads");
+const clientBuildPath = path.join(__dirname, "..", "client", "build");
 
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
@@ -15,6 +17,7 @@ if (!fs.existsSync(uploadsDir)) {
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(uploadsDir));
 
 const storage = multer.diskStorage({
@@ -62,45 +65,86 @@ let serviceRequests = [];
 let siteData = {
   hero: {
     name: "Keshav Poudel",
-    role: "Data Scientist",
-    tagline: "Exploring data to uncover insights and build practical intelligent solutions.",
+    role: "MSc Data Science Student",
+    tagline: "Aspiring Data Scientist with a practical interest in AI and real-world problem solving.",
     headline:
-      "🎓 MSc Data Science Student at UEL | Aspiring Data Scientist | Open to Internship Opportunities in the UK",
-    location: "London, England, United Kingdom",
-    email: "keshabpoudel322@gmail.com",
-    phone: "+44 XXXXXXXX",
+      "MSc Data Science Student at UEL | Aspiring Data Scientist | Open to Internship Opportunities in the UK",
+    location: "London Area, United Kingdom",
+    email: "keeshabpoudel322@gmail.com",
+    phone: "07920010608",
     profileImage: "",
     coverImage: ""
   },
   about: {
     summary:
-      "I am a data science student at the University of East London with a strong interest in machine learning, analytics, and practical AI. I enjoy working with data, finding meaningful patterns, and turning complex information into clear insights that support better decisions.\n\nI completed my BSc in Computer Science and Information Technology at Tribhuvan University through Godawari College. In my final year project, I worked as a team lead and helped build a responsive school management system using React and Vue, with features such as Google Maps integration, media uploads, events, and messaging.\n\nMy technical toolkit includes Python, R, SQL, SQLite, Pandas, NumPy, Matplotlib, scikit-learn, Excel, React, Vue, and Jupyter. I am currently focused on building stronger real-world experience through internships, applied projects, and hands-on learning in data science.\n\nI am especially interested in internship opportunities, project collaboration, and early-career roles where I can contribute, learn, and grow in data-driven and AI-focused work."
+      "I am an MSc Data Science student at the University of East London with a strong interest in uncovering patterns, applying AI in practical settings, and solving real-world problems through data. I take a hands-on approach and enjoy transforming complex or messy data into clear, meaningful insights that support better decision-making.\n\nI hold a BSc in Computer Science and Information Technology from Tribhuvan University (Godawari College). For my final year project, I led a team to develop a responsive school management system using React and Vue, integrating features such as Google Maps, media uploads, events, and messaging to improve communication and usability.\n\nMy technical toolkit includes Python, R, SQL, SQLite, Pandas, NumPy, Matplotlib, scikit-learn, Excel, React, Vue, and Jupyter. I am currently focused on working with real datasets, strengthening my machine learning and analytical skills, and building practical, portfolio-ready projects.\n\nI am actively seeking internship opportunities, project collaborations, and entry-level roles in data science where I can contribute, continue learning, and grow in a data-driven environment."
   },
   education: [
     {
       school: "University of East London",
-      period: "2025 - 2027",
-      level: "MSc Data Science",
+      period: "September 2025 - January 2027",
+      level: "Master's degree",
       subject: "Data Science",
       details:
-        "Focused on machine learning, predictive analytics, quantitative methods, and spatial data analysis."
+        "Currently studying Data Science with focus on machine learning, predictive modelling, analytics, and practical data-driven problem solving."
     },
     {
-      school: "Godawari College, Tribhuvan University",
-      period: "2019 - 2024",
-      level: "BSc CSIT",
-      subject: "Computer Science and Information Technology",
+      school: "Institute of Science and Technology (IOST), Tribhuvan University",
+      period: "September 2019 - August 2024",
+      level: "BSc Computer Science and Information Technology (BSc CSIT)",
+      subject: "Information Technology",
       details:
-        "Built a strong foundation in programming, software development, databases, and computing."
+        "Built strong foundations in programming, software development, databases, and computing."
+    },
+    {
+      school: "Vishwa Adarsha College",
+      period: "August 2017 - October 2019",
+      level: "+2 Level",
+      subject: "Science",
+      details: "Completed higher secondary education in science."
     }
   ],
   experience: [
     {
-      company: "Academic and Portfolio Projects",
-      period: "Recent",
-      role: "Data Science and Analytics Work",
+      company: "University of East London",
+      period: "September 2025 - Present",
+      role: "MSc Data Science Student",
       details:
-        "Worked on machine learning, analytics, research-based coursework, and portfolio projects using Python, R, SQL, and spatial data."
+        "Building skills in predictive modelling, machine learning and data visualisation using Python and R. Working with SQLite and Excel for data cleaning, analysis and reporting. Actively applying coursework to real datasets and preparing for internship roles."
+    },
+    {
+      company: "Makalu English Boarding School",
+      period: "June 2022 - May 2025",
+      role: "Computer Science Teacher",
+      details:
+        "Led the design and maintenance of the school’s digital platform for parents and students. Managed social media and communication channels to boost engagement. Supervised the computer lab and taught computer, mathematics, and science subjects. Conducted workshops on web development and digital literacy."
+    },
+    {
+      company: "Makalu English Boarding School",
+      period: "February 2024 - February 2025",
+      role: "Front-End Developer Intern",
+      details:
+        "Collaborated with back-end developers to integrate APIs and dynamic data. Enhanced website performance, responsiveness, and user experience using React and Vue. Added features like video, image, and event posts, Google Maps integration, and a messaging system. Followed Agile practices to improve collaboration and delivery speed."
+    },
+    {
+      company: "Itahari Model English School",
+      period: "June 2020 - May 2022",
+      role: "Teacher",
+      details:
+        "Taught science, computer studies, and mathematics to secondary-level students. Integrated ICT tools to make learning interactive and engaging. Supported extracurricular programs and academic clubs."
+    },
+    {
+      company: "Paaila Job Technologies",
+      period: "April 2019 - January 2020",
+      role: "Digital Marketing Manager",
+      details:
+        "Improved SEO and increased website traffic through targeted digital strategies. Managed influencer partnerships and online campaigns to build brand awareness. Encouraged creative marketing ideas and led a small content team."
+    },
+    {
+      company: "Galaxy Eastern English School",
+      period: "June 2018 - March 2019",
+      role: "Teacher",
+      details: "Worked as a teacher and supported academic activities."
     }
   ],
   projects: [
@@ -143,34 +187,34 @@ let siteData = {
   ],
   services: [
     {
-      title: "Data Analysis",
+      title: "Quantitative Data Analysis",
       description:
-        "Exploring datasets, identifying patterns, and producing useful insights to support better decisions."
+        "Applying statistical and analytical methods to interpret data and support decision making."
+    },
+    {
+      title: "Statistical Data Analysis",
+      description:
+        "Using practical statistical techniques to explore trends, relationships, and evidence in data."
+    },
+    {
+      title: "Hypothesis Testing",
+      description:
+        "Testing assumptions and evaluating statistical significance to support reliable conclusions."
     },
     {
       title: "Machine Learning",
       description:
-        "Building practical predictive models for classification, forecasting, and data-driven problem solving."
-    },
-    {
-      title: "Dashboard Support",
-      description:
-        "Presenting data clearly through dashboards, summaries, and simple visual reporting."
-    },
-    {
-      title: "Spatial Data Analysis",
-      description:
-        "Analysing geographic and location-based data to understand spatial patterns, relationships, and trends."
-    },
-    {
-      title: "Predictive Analytics",
-      description:
-        "Applying statistical and machine learning methods to estimate future outcomes and compare model performance."
+        "Building practical models for classification, prediction, and data-driven problem solving."
     },
     {
       title: "Data Cleaning and Preparation",
       description:
-        "Cleaning, transforming, and organising raw data so it is ready for reliable analysis and modelling."
+        "Cleaning, transforming, and organising raw data for accurate and reliable analysis."
+    },
+    {
+      title: "Dashboard and Reporting Support",
+      description:
+        "Presenting results clearly through reports, summaries, and visual outputs."
     }
   ],
   featured: [
@@ -213,11 +257,12 @@ let siteData = {
     }
   },
   contact: {
-    email: "keshabpoudel322@gmail.com",
-    phone: "+44 XXXXXXXX",
-    location: "London, England, United Kingdom",
+    email: "keeshabpoudel322@gmail.com",
+    phone: "07920010608",
+    location: "London Area, United Kingdom",
     github: "https://github.com/poudelkeshav",
-    linkedin: "Add your LinkedIn URL"
+    linkedin: "https://www.linkedin.com/in/keshav-poudel-1a216b25a",
+    website: "https://www.keeshabpoudel.com.np"
   }
 };
 
@@ -290,6 +335,10 @@ function buildKnowledgeBase() {
   items.push(siteData.contact.github);
   items.push(siteData.contact.linkedin);
 
+  if (siteData.contact.website) {
+    items.push(siteData.contact.website);
+  }
+
   if (parsedCVText) {
     parsedCVText
       .split(/\n+/)
@@ -336,7 +385,7 @@ function getFallbackReply(message) {
   }
 
   if (q.includes("skill")) {
-    return "His main skills include Python, R, SQL, SQLite, machine learning, analytics, React, and spatial analysis.";
+    return "His main skills include quantitative data analysis, statistical data analysis, hypothesis testing, Python, R, SQL, React, and machine learning.";
   }
 
   if (q.includes("education") || q.includes("university") || q.includes("study")) {
@@ -348,7 +397,7 @@ function getFallbackReply(message) {
   }
 
   if (q.includes("service")) {
-    return "He offers data analysis, machine learning, dashboard support, predictive analytics, spatial analysis, and data preparation support.";
+    return "He offers data analysis, statistical analysis, hypothesis testing, machine learning, reporting support, and data preparation support.";
   }
 
   if (q.includes("featured")) {
@@ -359,7 +408,7 @@ function getFallbackReply(message) {
     return "Recent activity includes academic project sharing and portfolio updates.";
   }
 
-  return "Ask about his CV, education, projects, skills, services, featured work, or contact details.";
+  return "Ask about CV, education, projects, skills, services, featured work, or contact details.";
 }
 
 function extractQuickCVFacts(text) {
@@ -368,7 +417,8 @@ function extractQuickCVFacts(text) {
       email: "",
       phone: "",
       github: "",
-      linkedin: ""
+      linkedin: "",
+      website: ""
     };
   }
 
@@ -376,14 +426,31 @@ function extractQuickCVFacts(text) {
   const phoneMatch = text.match(/(\+?\d[\d\s\-()]{7,}\d)/g);
   const githubMatch = text.match(/https?:\/\/(www\.)?github\.com\/[^\s]+/gi);
   const linkedinMatch = text.match(/https?:\/\/(www\.)?linkedin\.com\/[^\s]+/gi);
+  const websiteMatch = text.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi);
+
+  const cleanedWebsite =
+    websiteMatch?.find((url) => !url.includes("linkedin.com") && !url.includes("github.com")) || "";
 
   return {
     email: emailMatch ? emailMatch[0] : "",
     phone: phoneMatch ? phoneMatch[0] : "",
     github: githubMatch ? githubMatch[0] : "",
-    linkedin: linkedinMatch ? linkedinMatch[0] : ""
+    linkedin: linkedinMatch ? linkedinMatch[0] : "",
+    website: cleanedWebsite
+      ? cleanedWebsite.startsWith("http")
+        ? cleanedWebsite
+        : `https://${cleanedWebsite}`
+      : ""
   };
 }
+
+app.get("/", (req, res) => {
+  res.send("Backend is running successfully.");
+});
+
+app.get("/api", (req, res) => {
+  res.json({ message: "API is running." });
+});
 
 app.post("/api/admin-login", (req, res) => {
   try {
@@ -559,6 +626,10 @@ app.post("/api/upload-cv", cvUpload.single("cv"), async (req, res) => {
       siteData.contact.linkedin = cvFacts.linkedin;
     }
 
+    if (cvFacts.website) {
+      siteData.contact.website = cvFacts.website;
+    }
+
     return res.json({
       message: "CV uploaded and parsed successfully.",
       preview: shortReply(parsedCVText),
@@ -648,6 +719,14 @@ app.post("/api/service-request", (req, res) => {
 app.get("/api/service-requests", (req, res) => {
   return res.json(serviceRequests);
 });
+
+if (fs.existsSync(clientBuildPath)) {
+  app.use(express.static(clientBuildPath));
+
+  app.get(/^\/(?!api|uploads).*/, (req, res) => {
+    res.sendFile(path.join(clientBuildPath, "index.html"));
+  });
+}
 
 app.use((err, req, res, next) => {
   console.error("Server error:", err);

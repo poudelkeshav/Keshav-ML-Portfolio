@@ -40,7 +40,8 @@ const emptySite = {
     phone: "",
     location: "",
     github: "",
-    linkedin: ""
+    linkedin: "",
+    website: ""
   }
 };
 
@@ -65,9 +66,7 @@ const parseLines = (value = "", keys = []) =>
     });
 
 const stringifyLines = (items = [], keys = []) =>
-  items
-    .map((item) => keys.map((key) => item?.[key] || "").join(" | "))
-    .join("\n");
+  items.map((item) => keys.map((key) => item?.[key] || "").join(" | ")).join("\n");
 
 const buildSafeSite = (site = {}) => ({
   hero: {
@@ -280,23 +279,27 @@ function Admin() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(loginForm)
+        body: JSON.stringify({
+          username: loginForm.username.trim(),
+          password: loginForm.password
+        })
       });
 
-      if (!res.ok) {
-        throw new Error("Login request failed");
-      }
-
       const result = await res.json();
+      console.log("Login response:", result);
+
+      if (!res.ok) {
+        throw new Error(result.message || "Login request failed");
+      }
 
       if (result.success) {
         setLoggedIn(true);
       } else {
-        alert(result.message || "Login failed");
+        alert(result.message || "Invalid username or password.");
       }
     } catch (error) {
       console.error("Login error:", error);
-      alert("Login failed");
+      alert(error.message || "Login failed");
     }
   };
 
@@ -475,10 +478,6 @@ function Admin() {
                 Login
               </button>
             </form>
-
-            <p className="admin-help" style={{ marginTop: "12px" }}>
-              Default login: admin / admin123
-            </p>
           </div>
         </div>
       </div>
@@ -737,6 +736,11 @@ function Admin() {
               value={siteData.contact.linkedin}
               onChange={(e) => updateSection("contact", "linkedin", e.target.value)}
               placeholder="LinkedIn URL"
+            />
+            <input
+              value={siteData.contact.website || ""}
+              onChange={(e) => updateSection("contact", "website", e.target.value)}
+              placeholder="Website URL"
             />
           </div>
         </section>

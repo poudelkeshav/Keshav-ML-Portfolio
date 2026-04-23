@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Admin from "./Admin";
 import "./App.css";
 
@@ -42,7 +42,8 @@ const emptySite = {
     phone: "",
     location: "",
     github: "",
-    linkedin: ""
+    linkedin: "",
+    website: ""
   }
 };
 
@@ -113,14 +114,11 @@ function FloatingAssistant() {
     const onScroll = () => setVisible(window.scrollY > 120);
     window.addEventListener("scroll", onScroll);
     onScroll();
-
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chatHistory, loadingReply]);
 
   const quickPrompts = useMemo(
@@ -153,9 +151,7 @@ function FloatingAssistant() {
         body: JSON.stringify({ message: textToSend })
       });
 
-      if (!res.ok) {
-        throw new Error("Chat request failed");
-      }
+      if (!res.ok) throw new Error("Chat request failed");
 
       const result = await res.json();
 
@@ -192,9 +188,7 @@ function FloatingAssistant() {
         body: JSON.stringify(contact)
       });
 
-      if (!res.ok) {
-        throw new Error("Message request failed");
-      }
+      if (!res.ok) throw new Error("Message request failed");
 
       const result = await res.json();
       alert(result.message || "Message sent successfully.");
@@ -266,10 +260,7 @@ function FloatingAssistant() {
                 </div>
               ))}
 
-              {loadingReply && (
-                <div className="chat-bubble assistant">Thinking...</div>
-              )}
-
+              {loadingReply && <div className="chat-bubble assistant">Thinking...</div>}
               <div ref={chatEndRef} />
             </div>
 
@@ -312,6 +303,57 @@ function FloatingAssistant() {
   );
 }
 
+function ThemeToggle({ theme, onToggle }) {
+  return (
+    <button className="theme-toggle" onClick={onToggle} type="button" aria-label="Toggle theme">
+      <span className="theme-icon">{theme === "dark" ? "☀" : "☾"}</span>
+    </button>
+  );
+}
+
+function TopNav({ theme, onToggleTheme }) {
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const y = el.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  };
+
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "journey", label: "Journey" },
+    { id: "projects", label: "Projects" },
+    { id: "services", label: "Services" },
+    { id: "featured", label: "Featured" },
+    { id: "activities", label: "Activity" },
+    { id: "interests", label: "Current" }
+  ];
+
+  return (
+    <nav className="top-nav">
+      <div className="top-nav-links">
+        {navItems.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className="nav-pill"
+            onClick={() => scrollToSection(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+
+        <a href="#/contact" className="nav-pill nav-link-pill">
+          Contact
+        </a>
+      </div>
+
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+    </nav>
+  );
+}
+
 function TimelineSwitcher({ education = [], experience = [] }) {
   const [mode, setMode] = useState("education");
   const items = mode === "education" ? education : experience;
@@ -321,7 +363,7 @@ function TimelineSwitcher({ education = [], experience = [] }) {
       <div className="section-head journey-head">
         <div>
           <h2>Journey</h2>
-          <p className="section-sub">Switch between education and work experience</p>
+          <p className="section-sub">Academic and Professional Background</p>
         </div>
 
         <div className="toggle-wrap">
@@ -445,9 +487,7 @@ function ServicesSection({ services = [] }) {
         body: JSON.stringify(request)
       });
 
-      if (!res.ok) {
-        throw new Error("Service request failed");
-      }
+      if (!res.ok) throw new Error("Service request failed");
 
       const result = await res.json();
       alert(result.message || "Request sent successfully.");
@@ -633,51 +673,53 @@ function ActivitiesSection({ activities = [] }) {
 
 function InterestsSection({ interests = {} }) {
   const reading =
-    Array.isArray(interests?.currently?.reading) &&
-    interests.currently.reading.length > 0
+    Array.isArray(interests?.currently?.reading) && interests.currently.reading.length > 0
       ? interests.currently.reading.join(", ")
       : "No data yet";
 
   const watching =
-    Array.isArray(interests?.currently?.watching) &&
-    interests.currently.watching.length > 0
+    Array.isArray(interests?.currently?.watching) && interests.currently.watching.length > 0
       ? interests.currently.watching.join(", ")
       : "No data yet";
 
   const listening =
-    Array.isArray(interests?.currently?.listening) &&
-    interests.currently.listening.length > 0
+    Array.isArray(interests?.currently?.listening) && interests.currently.listening.length > 0
       ? interests.currently.listening.join(", ")
       : "No data yet";
 
+  const items = [
+    { label: "Currently Reading", value: reading },
+    { label: "Currently Watching", value: watching },
+    { label: "Currently Listening", value: listening }
+  ];
+
   return (
-    <section className="section-block" id="interests">
+    <section className="section-block vibes-block" id="interests">
       <div className="section-head">
         <h2>Current Vibes</h2>
       </div>
 
-      <div className="mini-grid">
-        <div className="mini-card">
-          <h3>Currently Reading</h3>
-          <p>{reading}</p>
-        </div>
-        <div className="mini-card">
-          <h3>Currently Watching</h3>
-          <p>{watching}</p>
-        </div>
-        <div className="mini-card">
-          <h3>Currently Listening</h3>
-          <p>{listening}</p>
-        </div>
+      <div className="vibes-list">
+        {items.map((item) => (
+          <div key={item.label} className="vibe-row">
+            <div className="vibe-marker" />
+            <div className="vibe-content">
+              <h3>{item.label}</h3>
+              <p>{item.value}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
-function ContactPage({ contact = {} }) {
+function ContactPage({ contact = {}, theme, onToggleTheme }) {
   return (
-    <div className="page-shell">
-      <div className="section-block">
+    <div className={`page-shell theme-${theme}`}>
+      <TopNav theme={theme} onToggleTheme={onToggleTheme} />
+
+      <div className="section-block contact-page-block">
         <div className="section-head">
           <h2>Contact</h2>
         </div>
@@ -715,13 +757,23 @@ function ContactPage({ contact = {} }) {
               <p>Not added yet</p>
             )}
           </div>
+          <div className="contact-card">
+            <h3>Website</h3>
+            {contact.website ? (
+              <a href={contact.website} target="_blank" rel="noreferrer">
+                {contact.website}
+              </a>
+            ) : (
+              <p>Not added yet</p>
+            )}
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function HomePage({ siteData }) {
+function HomePage({ siteData, theme, onToggleTheme }) {
   const {
     hero = {},
     about = {},
@@ -735,7 +787,7 @@ function HomePage({ siteData }) {
   } = siteData || {};
 
   return (
-    <div className="page-shell">
+    <div className={`page-shell theme-${theme}`}>
       <header className="hero-card" id="home">
         {hero.coverImage ? (
           <img
@@ -792,16 +844,7 @@ function HomePage({ siteData }) {
         </div>
       </header>
 
-      <nav className="top-nav">
-        <a href="#home">Home</a>
-        <a href="#journey">Journey</a>
-        <a href="#projects">Projects</a>
-        <a href="#services">Services</a>
-        <a href="#featured">Featured</a>
-        <a href="#activities">Activity</a>
-        <a href="#interests">Current</a>
-        <Link to="/contact">Contact</Link>
-      </nav>
+      <TopNav theme={theme} onToggleTheme={onToggleTheme} />
 
       <section className="section-block about-block">
         <div className="section-head">
@@ -849,7 +892,7 @@ function HomePage({ siteData }) {
       <InterestsSection interests={interests} />
 
       <footer className="footer-bar">
-        <p>© 2026 Keshav Poudel. Built as a dynamic portfolio.</p>
+       <p>© 2026 Keshav Poudel • From data to decisions</p>
       </footer>
     </div>
   );
@@ -858,13 +901,18 @@ function HomePage({ siteData }) {
 function App() {
   const [siteData, setSiteData] = useState(emptySite);
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "dark");
+
+  useEffect(() => {
+    document.body.classList.remove("light-mode", "dark-mode");
+    document.body.classList.add(theme === "light" ? "light-mode" : "dark-mode");
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     fetch(`${API_BASE}/api/site-data`)
       .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to fetch site data");
-        }
+        if (!res.ok) throw new Error("Failed to fetch site data");
         return res.json();
       })
       .then((data) => {
@@ -885,10 +933,29 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<HomePage siteData={siteData} />} />
+        <Route
+          path="/"
+          element={
+            <HomePage
+              siteData={siteData}
+              theme={theme}
+              onToggleTheme={() =>
+                setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+              }
+            />
+          }
+        />
         <Route
           path="/contact"
-          element={<ContactPage contact={siteData.contact || {}} />}
+          element={
+            <ContactPage
+              contact={siteData.contact || {}}
+              theme={theme}
+              onToggleTheme={() =>
+                setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+              }
+            />
+          }
         />
         <Route path="/admin" element={<Admin />} />
       </Routes>
